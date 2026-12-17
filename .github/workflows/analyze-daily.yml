@@ -2,8 +2,6 @@ name: analyze-weekly-reconciliation
 
 # 每周校准:再次采集多周期热点、刷新归档状态与全局评分。
 on:
-  schedule:
-    - cron: '0 20 * * 1' # 每周一 20:00 UTC
   workflow_dispatch:
 
 concurrency:

@@ -24,8 +24,6 @@ on:
         description: '每日代码级深析数量'
         required: false
         default: '20'
-  schedule:
-    - cron: '0 21 * * *' # 每日 21:00 UTC 执行完整分层漏斗
 
 concurrency:
   group: analyze
@@ -64,12 +62,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Run layered pipeline
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            pnpm pipeline --stage=daily --preliminary-limit=400 --deep-limit=100 --tier3-limit=20
-          else
-            pnpm pipeline --stage=${{ github.event.inputs.stage || 'daily' }} \
-              --limit=${{ github.event.inputs.limit }} \
-              --preliminary-limit=${{ github.event.inputs.preliminary_limit || '400' }} \
-              --deep-limit=${{ github.event.inputs.deep_limit || '100' }} \
-              --tier3-limit=${{ github.event.inputs.tier3_limit || '20' }}
-          fi
+          pnpm pipeline --stage=${{ github.event.inputs.stage || 'daily' }} \
+            --limit=${{ github.event.inputs.limit }} \
+            --preliminary-limit=${{ github.event.inputs.preliminary_limit || '400' }} \
+            --deep-limit=${{ github.event.inputs.deep_limit || '100' }} \
+            --tier3-limit=${{ github.event.inputs.tier3_limit || '20' }}
